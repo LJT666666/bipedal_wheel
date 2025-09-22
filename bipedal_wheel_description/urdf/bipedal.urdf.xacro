@@ -2,12 +2,12 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="bipedal">
 
     <xacro:arg name="use_simulation" default="true"/>
-    <xacro:arg name="add_wheel" default="false"/>
+    <xacro:arg name="add_wheel" default="true"/>
 
     <xacro:include filename="$(find bipedal_wheel_description)/urdf/chassis.urdf.xacro"/>
     <xacro:chassis use_simulation="$(arg use_simulation)" add_wheel="$(arg add_wheel)"/>
     <xacro:include filename="$(find bipedal_wheel_description)/urdf/imu.urdf.xacro"/>
-    <xacro:IMU connected_to="base_link" imu_name="base_imu" xyz="0 0 0"
+    <xacro:IMU connected_to="base" imu_name="base_imu" xyz="0 0 0"
                rpy="0 0 -${pi}"/>
 
     <xacro:if value="$(arg use_simulation)">

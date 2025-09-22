@@ -37,7 +37,7 @@
             </inertial>
         </link>
         <joint name="${prefix}_guide_wheel_joint" type="revolute">
-            <parent link="base_link"/>
+            <parent link="base"/>
             <child link="${prefix}_guide_wheel"/>
             <origin xyz="${x_offset} ${y_offset} ${z_offset}" rpy="0 0 0"/>
             <limit effort="0." velocity="99" lower="-1e16" upper="1e16"/>
@@ -86,8 +86,14 @@
         </transmission>
     </xacro:macro>
 
+    <joint name="base_joint" type="fixed">
+        <origin xyz="0 0 -0.12"/>
+        <parent link="dummy" />
+        <child link="base" />
+    </joint>
+
     <xacro:macro name="chassis" params="use_simulation add_wheel">
-        <link name="base_link">
+        <link name="base">
             <inertial>
                 <mass value="11.70"/>
                 <origin xyz="0.0033 0.006725 -0.013651"/>
@@ -108,11 +114,11 @@
             </collision>
         </link>
 
-        <xacro:leg prefix="left" connected_to="base_link" pitch_offset="${leg_pitch_offset}"
+        <xacro:leg prefix="left" connected_to="base" pitch_offset="${leg_pitch_offset}"
                    leg_x_offset="${-leg_x_offset}"
                    leg_y_offset="${leg_y_offset}"
                    leg_z_offset="${leg_z_offset}"/>
-        <xacro:leg prefix="right" connected_to="base_link" pitch_offset="${leg_pitch_offset}"
+        <xacro:leg prefix="right" connected_to="base" pitch_offset="${leg_pitch_offset}"
                    leg_x_offset="${-leg_x_offset}"
                    leg_y_offset="${-leg_y_offset}"
                    leg_z_offset="${leg_z_offset}"/>
